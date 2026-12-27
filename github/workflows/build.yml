@@ -1,3 +1,4 @@
+
 name: Build LoveCare APK
 
 on:
@@ -8,19 +9,32 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - name: Find project and install
+        id: project
+        run: |
+          FILE=$(find . -name package.json -not -path '*/node_modules/*' -print -quit)
+          if [ -z "$FILE" ]; then
+            echo "ERROR: Không tìm thấy package.json. Hãy tải mã nguồn đã giải nén lên GitHub."
+            exit 1
+          fi
+          DIR=$(dirname "$FILE")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          cd "$DIR"
+          npm install
 
       - name: Build Android APK
         run: |
-          npm install -g eas-cli
+          cd "${{ steps.project.outputs.dir }}"
           npx expo prebuild --platform android
           cd android
           chmod +x gradlew
@@ -30,4 +44,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LoveCare-APK
-          path: android/app/build/outputs/apk/release/*.apk
+          path: "**/android/app/build/outputs/apk/release/*.apk"
