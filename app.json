@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "LoveCare",
+    "slug": "lovecare-mobile",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "lovecare",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lovecare.app",
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "LoveCare gửi lời nhắc chăm sóc sức khỏe theo lịch bạn tạo trên thiết bị."
+      }
+    },
+    "android": {
+      "package": "com.lovecare.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#07172D"
+      },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2788E8",
+          "defaultChannel": "lovecare-reminders"
+        }
+      ],
+      "expo-local-authentication",
+      "expo-secure-store"
+    ]
+  }
+}
